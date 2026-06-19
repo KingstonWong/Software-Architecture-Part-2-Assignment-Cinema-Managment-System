@@ -1,0 +1,234 @@
+﻿
+@{
+    ViewData["Title"] = "Manage Movie Page";
+}
+
+<h1>Manage Movie Page</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <input type="text" id="searchBox" class="form-control w-50" placeholder="Search By Movie ID or Movie Name...">
+    <button class="btn btn-success" id="addMovieBtn">➕ Add Movie</button>
+</div>
+
+<table class="table table-bordered text-center align-middle">
+    <thead>
+        <tr>
+            <th>Movie Id</th>
+            <th>Movie Name</th>
+            <th>Movie Description</th>
+            <th>Movie Image Path</th>
+            <th>Movie Release Date</th>
+            <th>Movie Trailer Link</th>
+            <th>Popular</th>
+            <th>NowShowing</th>
+            <th>ComingSoon</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="MovieTable"></tbody>
+</table>
+
+<!-- Add/Edit Modal -->
+<div class="modal fade" id="movieModal" tabindex="-1" aria-labelledby="movieModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="movieModalLabel">Add Movie</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="movieForm">
+                    <input type="hidden" id="MovieId">
+                    <div class="mb-3">
+                        <label for="MovieName" class="form-label">Movie Name</label>
+                        <input type="text" id="MovieName" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="Description" class="form-label">Description</label>
+                        <textarea id="Description" class="form-control" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="MovieImagePath" class="form-label">Movie Image Path</label>
+                        <input type="text" id="MovieImagePath" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="ReleaseDate" class="form-label">Release Date</label>
+                        <input type="date" id="ReleaseDate" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="MovieTrailerLink" class="form-label">Movie Trailer Link</label>
+                        <input type="text" id="MovieTrailerLink" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Flags</label><br>
+                        <input type="checkbox" id="IsNowShowing"> Now Showing
+                        <input type="checkbox" id="IsComingSoon" class="ms-3"> Coming Soon
+                        <input type="checkbox" id="IsPopular" class="ms-3"> Popular
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    $(function (){
+        const token = localStorage.getItem("jwtToken");
+
+        $.ajaxSetup({
+            headers: {
+                "Authorization": token
+            }
+        });
+
+        // console.log("JWT Token:", token);
+
+        if (!token) {
+            alert("Session expired. Please log in again.");
+            window.location.href = "/AuthToken/Login";
+            return;
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById("movieModal"));
+
+        // Format Date - releaseDate
+        function formatDate(dateStr) {
+            if (!dateStr) return "-";
+            const date = new Date(dateStr);
+            return date.toLocaleDateString("en-MY", {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            });
+        }
+
+        // 🆕 Centralized function to load all movies
+        function loadMovies() {
+            $.ajax({
+                type: "GET",
+                url: "https://localhost:7160/api/AdminFunction/GetAllMovies",
+                success: function (data) {
+                    const table = $("#MovieTable");
+                    table.empty();
+                    $.each(data, function (count, pair) {
+                        table.append(`
+                            <tr>
+                                <td>${pair.movieId}</td>
+                                <td>${pair.movieName}</td>
+                                <td>${pair.description}</td>
+                                <td>
+                                    ${pair.movieImagePath
+                                        ? `<img src="${pair.movieImagePath}" width="80" height="100" style="object-fit:cover;border-radius:5px;">`
+                                        : `<span class="text-muted">No Image</span>`}
+                                </td>
+                                <td>${formatDate(pair.releaseDate)}</td>
+                                <td>
+                                    ${pair.movieTrailerLink
+                                        ? `<a href="${pair.movieTrailerLink}" target="_blank" class="btn btn-sm btn-info">Watch</a>`
+                                        : `<span class="text-muted">N/A</span>`}
+                                </td>
+                                <td>${pair.isPopular ? "✅" : "❌"}</td>
+                                <td>${pair.isNowShowing ? "✅" : "❌"}</td>
+                                <td>${pair.isComingSoon ? "✅" : "❌"}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning editBtn" data-id="${pair.movieId}">Edit</button>
+                                    <button class="btn btn-sm btn-danger deleteBtn" data-id="${pair.movieId}">Delete</button>
+                                </td>
+                            </tr>
+                        `);
+                    });
+                }
+            });
+        }
+        loadMovies();
+
+        // 🔍 Search filter
+        $("#searchBox").on("keyup", function () {
+            const value = $(this).val().toLowerCase();
+            $("#MovieTable tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+
+        // Add button
+        $("#addMovieBtn").click(function() {
+            $("#movieForm")[0].reset();
+            $("#movieModalLabel").text("Add Movie");
+            $("#MovieId").val("");
+            modal.show();
+        });
+
+        // Save form (Add/Edit)
+        $("#movieForm").submit(function(e) {
+            e.preventDefault();
+
+            const movie = {
+                MovieId: $("#MovieId").val() || 0,
+                MovieName: $("#MovieName").val(),
+                Description: $("#Description").val(),
+                MovieImagePath: $("#MovieImagePath").val(),
+                MovieTrailerLink: $("#MovieTrailerLink").val(),
+                ReleaseDate: $("#ReleaseDate").val(),
+                IsNowShowing: $("#IsNowShowing").is(":checked"),
+                IsComingSoon: $("#IsComingSoon").is(":checked"),
+                IsPopular: $("#IsPopular").is(":checked")
+            };
+
+            const url = movie.MovieId == 0 
+                ? `https://localhost:7160/api/AdminFunction/AddMovie` 
+                : `https://localhost:7160/api/AdminFunction/UpdateMovie/${movie.MovieId}`;
+
+            $.ajax({
+                url: url,
+                type: movie.MovieId == 0 ? "POST" : "PUT",
+                contentType: "application/json",
+                data: JSON.stringify(movie),
+                success: function() {
+                    loadMovies();
+                    setTimeout(() => modal.hide(), 300);
+                },
+                error: function(err) {
+                    console.error(err);
+                    alert("Failed to save movie.");
+                }
+            });
+        });
+
+        // Edit movie
+        $(document).on("click", ".editBtn", function() {
+            const id = $(this).data("id");
+            $.get(`https://localhost:7160/api/AdminFunction/GetMovieById/${id}`, function(m) {
+                $("#movieModalLabel").text("Edit Movie");
+                $("#MovieId").val(m.movieId);
+                $("#MovieName").val(m.movieName);
+                $("#Description").val(m.description);
+                $("#MovieImagePath").val(m.movieImagePath);
+                $("#MovieTrailerLink").val(m.movieTrailerLink);
+                $("#ReleaseDate").val(m.releaseDate.split("T")[0]);
+                $("#IsNowShowing").prop("checked", m.isNowShowing);
+                $("#IsComingSoon").prop("checked", m.isComingSoon);
+                $("#IsPopular").prop("checked", m.isPopular);
+                modal.show();
+            });
+        });
+
+        // Delete movie
+        $(document).on("click", ".deleteBtn", function() {
+            const id = $(this).data("id");
+            if (confirm("Delete this movie?")) {
+                $.ajax({
+                    url: `https://localhost:7160/api/AdminFunction/DeleteMovie/${id}`,
+                    type: "DELETE",
+                    success: function() {
+                        loadMovies();
+                    }
+                });
+            }
+        });
+    })
+</script>

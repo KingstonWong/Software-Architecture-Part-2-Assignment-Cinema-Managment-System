@@ -1,0 +1,196 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background-color: #212529;
+            color: white;
+            padding-top: 20px;
+            position: fixed;
+            width: 220px;
+        }
+
+            .sidebar a {
+                color: white;
+                text-decoration: none;
+                display: block;
+                padding: 10px 20px;
+                transition: 0.2s;
+            }
+
+                .sidebar a:hover {
+                    background-color: #343a40;
+                }
+
+        .content {
+            margin-left: 220px;
+            padding: 20px;
+        }
+
+        .topbar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 10px 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            }
+
+        .card-body {
+            padding: 30px 10px;
+        }
+
+        .card-text {
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            .sidebar
+
+        {
+            position: relative;
+            height: auto;
+            width: 100%;
+        }
+
+        .content {
+            margin-left: 0;
+        }
+
+        .row.g-4 {
+            gap: 1rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex flex-column flex-md-row">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h4 class="text-center mb-4">🎬 Admin Panel</h4>
+            <a href="/AdminFunction/AdminDashboardPage">🏠 Dashboard</a>
+            <a href="/AdminFunction/ManageMoviePage">🎞️ Manage Movies</a>
+            <a href="/AdminFunction/ManageSchedulePage">🕒 Manage Schedules</a>
+            <a href="/AdminFunction/ManageRoomTypePage">🏛️ Manage Room Type</a>
+            <a href="/AdminFunction/ManageUserPage">👥 Manage Users</a>
+            <a href="/AdminFunction/AdminSupportChatHubPage">💬 Admin Support Dashboard</a>
+            <a href="#" id="logoutBtn">🚪 Logout</a>
+        </div>
+
+        <!-- Content -->
+        <div class="flex-grow-1 content">
+            <div class="topbar d-flex justify-content-between align-items-center mb-4">
+                <h5>Welcome, Admin</h5>
+                <span id="adminEmail" class="text-muted"></span>
+            </div>
+
+            <h2 class="mb-4">📊 Dashboard Overview</h2>
+
+            <div class="row g-4">
+                <!-- Movies Card -->
+                <div class="col-6 col-md-3">
+                    <div class="card text-center shadow-sm" onclick="location.href='/AdminFunction/ManageMoviePage'">
+                        <div class="card-body">
+                            <h5 class="card-title">🎞️ Total Movies</h5>
+                            <p class="card-text text-primary" id="movieCount">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedules Card -->
+                <div class="col-6 col-md-3">
+                    <div class="card text-center shadow-sm" onclick="location.href='/AdminFunction/ManageSchedulePage'">
+                        <div class="card-body">
+                            <h5 class="card-title">🕒 Total Schedules</h5>
+                            <p class="card-text text-success" id="scheduleCount">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Types Card -->
+                <div class="col-6 col-md-3">
+                    <div class="card text-center shadow-sm" onclick="location.href='/AdminFunction/ManageRoomTypePage'">
+                        <div class="card-body">
+                            <h5 class="card-title">🏛️ Room Types</h5>
+                            <p class="card-text text-warning" id="roomTypeCount">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Card -->
+                <div class="col-6 col-md-3">
+                    <div class="card text-center shadow-sm" onclick="location.href='/AdminFunction/ManageUserPage'">
+                        <div class="card-body">
+                            <h5 class="card-title">👥 Registered Users</h5>
+                            <p class="card-text text-danger" id="userCount">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("jwtToken");
+        const role = localStorage.getItem("userRole");
+
+        // Redirect non-admin users
+        if (!token || role?.toLowerCase() !== "admin") {
+            window.location.href = "/AuthToken/LoginPage";
+        } else {
+            document.getElementById("adminEmail").textContent = "Role: " + role.toUpperCase();
+        }
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.clear();
+            window.location.href = "/AuthToken/LoginPage";
+        });
+
+        // Fetch dashboard stats
+        async function loadDashboardStats() {
+            try {
+                const response = await fetch("https://localhost:7160/api/AdminFunction/GetDashboardStatus", {
+                    headers: { "Authorization": token }
+                });
+                if (!response.ok) throw new Error(await response.text());
+                const data = await response.json();
+                document.getElementById("movieCount").textContent = data.movies;
+                document.getElementById("scheduleCount").textContent = data.schedules;
+                document.getElementById("roomTypeCount").textContent = data.roomTypes;
+                document.getElementById("userCount").textContent = data.users;
+            } catch (err) {
+                console.error("Failed to load dashboard stats:", err);
+            }
+        }
+
+        loadDashboardStats();
+    </script>
+</body>
+</html>

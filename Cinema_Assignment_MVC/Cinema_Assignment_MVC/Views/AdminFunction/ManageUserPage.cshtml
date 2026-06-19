@@ -1,0 +1,103 @@
+﻿@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<h1 class="mb-4">Manage Users</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <input type="text" id="searchBox" class="form-control w-50" placeholder="Search user by name or email...">
+    <button class="btn btn-secondary" id="reloadBtn">🔄 Refresh</button>
+</div>
+
+<table class="table table-striped table-bordered text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Phone Number</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+</table>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script>
+    $(function () {
+        const token = localStorage.getItem("jwtToken");
+
+        if (!token) {
+            alert("Session expired. Please log in again.");
+            window.location.href = "/AuthToken/Login";
+            return;
+        }
+
+        $.ajaxSetup({
+            headers: { "Authorization": token }
+        });
+
+        function loadUsers() {
+            $.ajax({
+                type: "GET",
+                url: "https://localhost:7160/api/AuthToken/GetAllUsers",
+                success: function (data) {
+                    const table = $("#userTable");
+                    table.empty();
+
+                    $.each(data, function (i, u) {
+                        table.append(`
+                            <tr>
+                                <td>${u.id}</td>
+                                <td>${u.userId}</td>
+                                <td>${u.userName}</td>
+                                <td>${u.email}</td>
+                                <td>${u.role}</td>
+                                <td>${u.phoneNumber}</td>
+                                <td>
+                                    <button class="btn btn-danger btn-sm deleteBtn" data-id="${u.id}">Delete</button>
+                                </td>
+                            </tr>
+                        `);
+                    });
+                },
+                error: function () {
+                    alert("Failed to load users.");
+                }
+            });
+        }
+
+        loadUsers();
+
+        // Search filter
+        $("#searchBox").on("keyup", function () {
+            const value = $(this).val().toLowerCase();
+            $("#userTable tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+
+        // Refresh button
+        $("#reloadBtn").click(loadUsers);
+
+        // Delete user
+        $(document).on("click", ".deleteBtn", function () {
+            const id = $(this).data("id");
+            if (confirm("Are you sure you want to delete this user?")) {
+                $.ajax({
+                    url: `https://localhost:7160/api/AuthToken/DeleteUser/${id}`,
+                    type: "DELETE",
+                    success: function () {
+                        loadUsers();
+                    },
+                    error: function () {
+                        alert("Failed to delete user.");
+                    }
+                });
+            }
+        });
+    });
+</script>

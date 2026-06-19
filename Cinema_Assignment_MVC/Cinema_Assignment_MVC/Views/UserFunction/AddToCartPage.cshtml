@@ -1,0 +1,266 @@
+﻿@{
+    ViewData["Title"] = "Add to Cart";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            padding-top: 100px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #f8b400 !important;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin-left: 15px;
+        }
+
+            .nav-link:hover {
+                color: #f8b400 !important;
+            }
+
+        #usernameDisplay {
+            color: #f8b400;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+
+        .order-summary {
+            background: #1c1c1c;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-confirm {
+            background: #f8b400;
+            color: #000;
+            font-weight: 600;
+        }
+
+            .btn-confirm:hover {
+                background: #fff;
+                color: #000;
+            }
+
+        .btn-cancel {
+            background: #444;
+            color: #fff;
+        }
+
+            .btn-cancel:hover {
+                background: #666;
+            }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/UserFunction/UserDashboardPage">🎬 MyCinema</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li><span id="usernameDisplay">👋 Hi, User</span></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/UserProfilePage">👤 Edit Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/CustomerSupportChatHubPage">💬 Customer Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/UserDashboardPage#nowShowing">Now Showing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/UserDashboardPage#comingSoon">Coming Soon</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/CartPage">🛒 Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/HistoryPage">📜 Order History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="order-summary">
+            <h3 class="text-warning mb-4">🛒 Booking Summary</h3>
+
+            <div id="movieInfo" class="mb-3"></div>
+            <div id="scheduleInfo" class="mb-3"></div>
+
+            <h5>🎟️ Selected Seats</h5>
+            <table class="table table-dark table-striped mt-2">
+                <thead>
+                    <tr>
+                        <th>Seat</th>
+                        <th>Price (RM)</th>
+                    </tr>
+                </thead>
+                <tbody id="seatTableBody"></tbody>
+            </table>
+
+            <div class="text-end">
+                <h5>Total: RM <span id="totalPrice">0.00</span></h5>
+            </div>
+
+            <div class="text-center mt-4">
+                <button id="confirmBtn" class="btn btn-confirm px-4 me-3">Confirm Booking</button>
+                <button id="cancelBtn" class="btn btn-cancel px-4">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script>
+        // 🔍 Decode JWT token
+        function parseJwt(token) {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+                '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+            ).join(''));
+            return JSON.parse(jsonPayload);
+        }
+
+        $(function () {
+            const token = localStorage.getItem("jwtToken");
+
+            if (!token) {
+                alert("Please log in first.");
+                window.location.href = "/AuthToken/LoginPage";
+                return;
+            }
+
+            const decoded = parseJwt(token);
+
+            if (decoded.UserName) {
+                $("#usernameDisplay").text(`👋 Hi, ${decoded.UserName}`);
+            } else if (decoded.Email) {
+                $("#usernameDisplay").text(`👋 Hi, ${decoded.Email}`);
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const movieScheduleCompanyId = urlParams.get("movieScheduleCompanyId");
+            const selectedSeats = JSON.parse(localStorage.getItem("selectedSeats")) || [];
+
+            if (!movieScheduleCompanyId || selectedSeats.length === 0) {
+                $("body").html("<h3 class='text-center text-danger mt-5'>No booking data found</h3>");
+                return;
+            }
+
+            // Load schedule and movie info
+            $.ajax({
+                type: "GET",
+                url: `https://localhost:7160/api/UserFunction/GetMovieScheduleByCompanyId?movieScheduleCompanyId=${movieScheduleCompanyId}`,
+                headers: { "Authorization": token },
+                success: function (info) {
+                    $("#movieInfo").html(`
+                        <h4>${info.movieName}</h4>
+                        <p><img src="${info.movieImagePath}" width="150" class="rounded shadow mt-2"/></p>
+                    `);
+
+                    $("#scheduleInfo").html(`
+                        <p><strong>Start:</strong> ${new Date(info.movieStartTime).toLocaleString()}</p>
+                        <p><strong>End:</strong> ${new Date(info.movieEndTime).toLocaleString()}</p>
+                        <p><strong>Room:</strong> ${info.roomTypeOption}</p>
+                    `);
+                },
+                error: function () {
+                    alert("Failed to load schedule info");
+                }
+            });
+
+            // Display selected seats
+            let total = 0;
+            selectedSeats.forEach(seat => {
+                $("#seatTableBody").append(`
+                    <tr>
+                        <td>${seat.seatName}</td>
+                        <td>${seat.seatPrice.toFixed(2)}</td>
+                    </tr>
+                `);
+                total += seat.seatPrice;
+            });
+            $("#totalPrice").text(total.toFixed(2));
+
+            // Confirm booking
+            $("#confirmBtn").click(() => {
+                const token = localStorage.getItem("jwtToken");
+                const movieScheduleCompanyId = new URLSearchParams(window.location.search).get('movieScheduleCompanyId');
+                const selectedSeats = JSON.parse(localStorage.getItem("selectedSeats")) || [];
+
+                if (selectedSeats.length === 0) {
+                    alert("Please select at least one seat before confirming.");
+                    return;
+                }
+
+                // First: get schedule info
+                $.ajax({
+                    type: "GET",
+                    url: `https://localhost:7160/api/UserFunction/GetMovieScheduleByCompanyId?movieScheduleCompanyId=${movieScheduleCompanyId}`,
+                    headers: { "Authorization": token },
+                    success: function (info) {
+                        const orderRequest = {
+                            movieScheduleCompanyId: info.movieScheduleCompanyId,
+                            movieId: info.movieId,
+                            movieName: info.movieName,
+                            movieImagePath: info.movieImagePath,
+                            movieStartTime: info.movieStartTime,
+                            movieEndTime: info.movieEndTime,
+                            roomId: info.roomId,
+                            roomTypeOption: info.roomTypeOption,
+                            seats: selectedSeats
+                        };
+
+                        $.ajax({
+                            type: "POST",
+                            url: "https://localhost:7160/api/UserFunction/CreateOrder",
+                            headers: { "Authorization": token },
+                            contentType: "application/json",
+                            data: JSON.stringify(orderRequest),
+                            success: function () {
+                                alert("✅ Booking successful!");
+                                localStorage.removeItem("selectedSeats");
+                                window.location.href = "/UserFunction/CartPage";
+                            },
+                            error: function (xhr) {
+                                console.error(xhr);
+                                alert("Booking failed.");
+                            }
+                        });
+                    },
+                    error: function () {
+                        alert("Failed to load schedule info.");
+                    }
+                });
+            });
+
+            // Cancel button
+            $("#cancelBtn").click(() => {
+                window.history.back();
+            });
+
+            // Logout
+            $("#logoutBtn").click(() => {
+                localStorage.clear();
+                window.location.href = "/AuthToken/LoginPage";
+            });
+        });
+    </script>
+</body>
+</html>

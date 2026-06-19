@@ -1,0 +1,318 @@
+﻿@{
+    ViewData["Title"] = "Cinema Main Page";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"]</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #fff;
+            font-family: "Segoe UI", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #f8b400 !important;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin-left: 15px;
+        }
+
+            .nav-link:hover {
+                color: #f8b400 !important;
+            }
+
+        #usernameDisplay {
+            color: #f8b400;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+        }
+
+            .hero::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+            }
+
+            .hero h1 {
+                position: relative;
+                z-index: 2;
+                font-size: 3rem;
+                font-weight: 700;
+            }
+
+            .hero p {
+                position: relative;
+                z-index: 2;
+                color: #f1f1f1;
+                font-size: 1.2rem;
+            }
+
+            .hero button {
+                position: relative;
+                z-index: 2;
+                margin-top: 20px;
+                padding: 10px 25px;
+                border: none;
+                background: #f8b400;
+                color: #000;
+                font-weight: bold;
+                border-radius: 5px;
+                transition: 0.3s;
+            }
+
+                .hero button:hover {
+                    background: #fff;
+                }
+
+        h2.section-title {
+            color: #f8b400;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .movie-card {
+            background-color: #1c1c1c;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+            .movie-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            }
+
+            .movie-card img {
+                width: 100%;
+                height: 350px;
+                object-fit: cover;
+            }
+
+            .movie-card .card-body {
+                padding: 15px;
+                text-align: center;
+            }
+
+            .movie-card h5 {
+                color: #f8b400;
+            }
+
+            .movie-card button {
+                background: #f8b400;
+                border: none;
+                padding: 8px 20px;
+                color: #000;
+                font-weight: 600;
+                border-radius: 5px;
+            }
+
+        footer {
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 10px;
+            margin-top: 80px;
+        }
+
+            footer a {
+                color: #f8b400;
+                text-decoration: none;
+            }
+
+                footer a:hover {
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/UserFunction/UserDashboardPage">🎬 MyCinema</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li><span id="usernameDisplay">👋 Hi, User</span></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/UserProfilePage">👤 Edit Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/CustomerSupportChatHubPage">💬 Customer Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/UserDashboardPage#nowShowing">Now Showing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/UserDashboardPage#comingSoon">Coming Soon</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/CartPage">🛒 Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/UserFunction/HistoryPage">📜 Order History</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="logoutBtn">🚪 Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to MyCinema</h1>
+        <p>Experience movies like never before – book your seats easily and enjoy the show!</p>
+        <button onclick="window.location.href='#nowShowing'">🎟️ Book Now</button>
+    </section>
+
+    <!-- Sections -->
+    <section id="popular" class="container">
+        <h2 class="section-title">Popular</h2>
+        <div class="row" id="popularMovies"></div>
+    </section>
+
+    <section id="nowShowing" class="container">
+        <h2 class="section-title">Now Showing</h2>
+        <div class="row" id="nowShowingMovies"></div>
+    </section>
+
+    <section id="comingSoon" class="container">
+        <h2 class="section-title">Coming Soon</h2>
+        <div class="row" id="comingSoonMovies"></div>
+    </section>
+
+    <footer>
+        <p>📍 Location: Sunway Velocity, Kuala Lumpur</p>
+        <p>📞 Contact: +60 12-345 6789 | ✉️ support@mycinema.com</p>
+        <p>
+            Follow us:
+            <a href="#">Facebook</a> ·
+            <a href="#">Instagram</a> ·
+            <a href="#">Twitter</a>
+        </p>
+        <p>© 2025 MyCinema. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script>
+        // 🔍 Decode JWT token
+        function parseJwt(token) {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+                '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+            ).join(''));
+            return JSON.parse(jsonPayload);
+        }
+
+        $(function () {
+            const storedToken = localStorage.getItem("jwtToken");
+            if (!storedToken) {
+                window.location.href = "/AuthToken/LoginPage"; // Redirect if not logged in
+                return;
+            }
+
+            const token = storedToken.replace("Bearer ", "");
+            const decoded = parseJwt(token);
+
+            // Get username
+            $.ajax({
+                url: "https://localhost:7160/api/AuthToken/GetUserProfile",
+                method: "GET",
+                headers: { "Authorization": storedToken },
+                success: function (user) {
+                    $("#usernameDisplay").text(`👋 Hi, ${user.userName}`);
+                }
+            });
+
+            // Logout
+            $("#logoutBtn").on("click", function () {
+                localStorage.clear();
+                window.location.href = "/MainPage/MainPage";
+            });
+
+            // Load movies dynamically 
+            function formatDate(dateStr) {
+                if (!dateStr) return "-";
+                const date = new Date(dateStr);
+                return date.toLocaleDateString("en-MY", { year: "numeric", month: "short", day: "numeric" });
+            }
+
+            $.get("https://localhost:7160/api/MainPage/GetPopular", function (movies) {
+                const container = $("#popularMovies").empty();
+                movies.forEach(m => container.append(`
+                    <div class="col-md-3 mb-4">
+                        <div class="movie-card">
+                            <img src="${m.movieImagePath}" alt="${m.movieName}"
+                                 onclick="window.location.href='/UserFunction/UserMovieDetailPage?movieId=${m.movieId}'" style="cursor:pointer;">
+                            <div class="card-body">
+                                <h5>${m.movieName}</h5>
+                                <p>${formatDate(m.releaseDate)}</p>
+                                <button onclick="window.location.href='/UserFunction/MovieBookingPage?movieId=${m.movieId}'">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                `));
+            });
+
+            $.get("https://localhost:7160/api/MainPage/GetNowShowing", function (movies) {
+                const container = $("#nowShowingMovies").empty();
+                movies.forEach(m => container.append(`
+                    <div class="col-md-3 mb-4">
+                        <div class="movie-card">
+                            <img src="${m.movieImagePath}" alt="${m.movieName}"
+                                 onclick="window.location.href='/UserFunction/UserMovieDetailPage?movieId=${m.movieId}'" style="cursor:pointer;">
+                            <div class="card-body">
+                                <h5>${m.movieName}</h5>
+                                <p>${formatDate(m.releaseDate)}</p>
+                                <button onclick="window.location.href='/UserFunction/MovieBookingPage?movieId=${m.movieId}'">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                `));
+            });
+
+            $.get("https://localhost:7160/api/MainPage/GetComingSoon", function (movies) {
+                const container = $("#comingSoonMovies").empty();
+                movies.forEach(m => container.append(`
+                    <div class="col-md-3 mb-4">
+                        <div class="movie-card">
+                            <img src="${m.movieImagePath}" alt="${m.movieName}"
+                                 onclick="window.location.href='/UserFunction/UserMovieDetailPage?movieId=${m.movieId}'" style="cursor:pointer;">
+                            <div class="card-body">
+                                <h5>${m.movieName}</h5>
+                                <p>Coming ${formatDate(m.releaseDate)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `));
+            });
+        });
+    </script>
+</body>
+</html>

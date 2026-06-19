@@ -1,0 +1,712 @@
+[
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "AddMovie",
+    "RelativePath": "api/AdminFunction/AddMovie",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "movie",
+        "Type": "Cinema_Assignment.Model.Movie",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "AddMovieSchedule",
+    "RelativePath": "api/AdminFunction/AddMovieSchedule",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "movieSchedule",
+        "Type": "Cinema_Assignment.Model.MovieSchedule",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "AddRoomType",
+    "RelativePath": "api/AdminFunction/AddRoomType",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roomType",
+        "Type": "Cinema_Assignment.Model.RoomType",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "CheckSeatRecord",
+    "RelativePath": "api/AdminFunction/CheckSeatRecord",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "DeleteMovie",
+    "RelativePath": "api/AdminFunction/DeleteMovie/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "DeleteMovieSchedule",
+    "RelativePath": "api/AdminFunction/DeleteMovieSchedule/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "DeleteRoomType",
+    "RelativePath": "api/AdminFunction/DeleteRoomType/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "DeleteSeatRecord",
+    "RelativePath": "api/AdminFunction/DeleteSeatRecord",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "GetAllMovies",
+    "RelativePath": "api/AdminFunction/GetAllMovies",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "GetAllMovieSchedules",
+    "RelativePath": "api/AdminFunction/GetAllMovieSchedules",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "GetAllRoomTypes",
+    "RelativePath": "api/AdminFunction/GetAllRoomTypes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "GetDashboardStatus",
+    "RelativePath": "api/AdminFunction/GetDashboardStatus",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "GetMovieById",
+    "RelativePath": "api/AdminFunction/GetMovieById/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "GetMovieScheduleById",
+    "RelativePath": "api/AdminFunction/GetMovieScheduleById/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "GetRoomTypeById",
+    "RelativePath": "api/AdminFunction/GetRoomTypeById/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "SearchSeatRecordByScheduleId",
+    "RelativePath": "api/AdminFunction/SearchSeatRecordByScheduleId",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "searchSeatRecordParam",
+        "Type": "Cinema_Assignment.Model.SearchSeatRecordParam",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "UpdateMovie",
+    "RelativePath": "api/AdminFunction/UpdateMovie/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "updatedMovie",
+        "Type": "Cinema_Assignment.Model.Movie",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "UpdateMovieSchedule",
+    "RelativePath": "api/AdminFunction/UpdateMovieSchedule/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "updatedSchedule",
+        "Type": "Cinema_Assignment.Model.MovieSchedule",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AdminFunctionController",
+    "Method": "UpdateRoomType",
+    "RelativePath": "api/AdminFunction/UpdateRoomType/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "updatedRoomType",
+        "Type": "Cinema_Assignment.Model.RoomType",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "CreateUser",
+    "RelativePath": "api/AuthToken/CreateUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "createUserVM",
+        "Type": "Cinema_Assignment.Model.CreateUserVM",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "DeleteUser",
+    "RelativePath": "api/AuthToken/DeleteUser/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "GetActivityLog",
+    "RelativePath": "api/AuthToken/GetActivityLog",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "GetAllUsers",
+    "RelativePath": "api/AuthToken/GetAllUsers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "GetToken",
+    "RelativePath": "api/AuthToken/GetToken",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginRequest",
+        "Type": "Cinema_Assignment.Model.CreateUserVM",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "GetUserById",
+    "RelativePath": "api/AuthToken/GetUserById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "GetUserProfile",
+    "RelativePath": "api/AuthToken/GetUserProfile",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.AuthTokenController",
+    "Method": "UpdateUserProfile",
+    "RelativePath": "api/AuthToken/UpdateUserProfile",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "Cinema_Assignment.Model.UpdateProfileVM",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.ChatFunctionController",
+    "Method": "GetActiveUsers",
+    "RelativePath": "api/ChatFunction/GetActiveUsers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.ChatFunctionController",
+    "Method": "GetAdminId",
+    "RelativePath": "api/ChatFunction/GetAdminId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.ChatFunctionController",
+    "Method": "GetAllChatUsers",
+    "RelativePath": "api/ChatFunction/GetAllChatUsers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.ChatFunctionController",
+    "Method": "GetHistory",
+    "RelativePath": "api/ChatFunction/GetHistory",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.ChatFunctionController",
+    "Method": "SendMessage",
+    "RelativePath": "api/ChatFunction/SendMessage",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "message",
+        "Type": "Cinema_Assignment.Model.Conversation",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.MainPageController",
+    "Method": "GetAllMovies",
+    "RelativePath": "api/MainPage/GetAllMovies",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.MainPageController",
+    "Method": "GetComingSoon",
+    "RelativePath": "api/MainPage/GetComingSoon",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.MainPageController",
+    "Method": "GetMovieById",
+    "RelativePath": "api/MainPage/GetMovieById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "movieId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.MainPageController",
+    "Method": "GetNowShowing",
+    "RelativePath": "api/MainPage/GetNowShowing",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.MainPageController",
+    "Method": "GetPopular",
+    "RelativePath": "api/MainPage/GetPopular",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "CancelOrder",
+    "RelativePath": "api/UserFunction/CancelOrder",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "orderIds",
+        "Type": "System.Collections.Generic.List\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "ConfirmPayment",
+    "RelativePath": "api/UserFunction/ConfirmPayment",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "orderIds",
+        "Type": "System.Collections.Generic.List\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "CreateOrder",
+    "RelativePath": "api/UserFunction/CreateOrder",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Cinema_Assignment.Model.OrderRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "DeleteExpired",
+    "RelativePath": "api/UserFunction/DeleteExpired",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "orderId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetAllMovies",
+    "RelativePath": "api/UserFunction/GetAllMovies",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetAllMovieSchedules",
+    "RelativePath": "api/UserFunction/GetAllMovieSchedules",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetAllRoomTypes",
+    "RelativePath": "api/UserFunction/GetAllRoomTypes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetMovieById",
+    "RelativePath": "api/UserFunction/GetMovieById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "movieId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetMovieScheduleByCompanyId",
+    "RelativePath": "api/UserFunction/GetMovieScheduleByCompanyId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "movieScheduleCompanyId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetMovieSchedulesByCompany",
+    "RelativePath": "api/UserFunction/GetMovieSchedulesByCompany",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "param",
+        "Type": "Cinema_Assignment.Model.SearchSeatRecordParam",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetOrderHistory",
+    "RelativePath": "api/UserFunction/GetOrderHistory",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "GetPendingOrders",
+    "RelativePath": "api/UserFunction/GetPendingOrders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.UserFunctionController",
+    "Method": "SearchSeatRecordByScheduleId",
+    "RelativePath": "api/UserFunction/SearchSeatRecordByScheduleId",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "searchSeatRecordParam",
+        "Type": "Cinema_Assignment.Model.SearchSeatRecordParam",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Cinema_Assignment.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[Cinema_Assignment.WeatherForecast, Cinema_Assignment, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]
